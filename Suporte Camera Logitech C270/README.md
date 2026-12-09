@@ -124,7 +124,7 @@ Versões em MP4 com fundo branco (para WhatsApp e apresentações): [M3](imagens
 
 ## A jornada: suporte da C270 "vibe modeled" no Blender 😃
 
-Este suporte foi feito em **1 h 20 min** (2026-12-09), **a conversar**, e não a clicar.
+Isto foi feito em **cerca de 2 horas** (2026-12-09, das 14:45 às 16:47 pelos commits), **a conversar**, e não a clicar. Pelo meio, o Ricardo esteve a fazer outras coisas: a IA trabalha enquanto tu tratas do resto.
 O Ricardo Pereira descreveu em português o que queria (às vezes com uma foto ou um rabisco a vermelho por cima de um print), e o **Claude** (Anthropic, no Claude Code) modelou tudo **no Blender 5.2 através de MCP** (Model Context Protocol): um "cabo" que deixa a IA correr Python dentro do Blender aberto, ver o resultado e medir.
 
 Chamamos-lhe **vibe modeling**: tu dizes a intenção, a IA modela, tu olhas e corriges. Os detalhes que contam (folgas, normas, sentido de aperto) continuam a ser teus.
