@@ -21,9 +21,9 @@ Medidas estimadas das fotos (mm, a confirmar):
 | Elemento | Medida |
 |---|---|
 | Tampo da mesa do robô | 900 × 900, altura 850 (perfis 45 prateados) |
-| Tapete | 1200 × 260, cinta a 950, atrás do robô; motorredutor vermelho na ponta direita |
+| Tapete (belt) | Correia fechada à volta de 2 rolos Ø60 com 1200 entre eixos (eixo a 920, topo da correia a 953), largura 220, atrás do robô. Rolo motor na ponta direita, com o motorredutor laranja alinhado com o eixo; rolo de reenvio na ponta esquerda; laterais em chapa de alumínio |
 | Placa preta das peças | 450 × 320, a 870, centro a 700 do robô |
-| Peças | 3 × Ø64 × 24, cada uma com 4 rebites de cabeça redonda (Ø10, 3 de altura, sem furo), um por quadrante a 15 do centro em X e Y: **vermelho** (+X+Y), **verde** (−X+Y), **azul** (−X−Y), **amarelo** (+X−Y). As cores são puras (RGB 1,0,0 / 0,1,0 / 0,0,1 / 1,1,0) para a visão detetar a posição e a rotação da peça |
+| Peças | 3 × Ø64 × 24, cada uma com 4 rebites de cabeça redonda (Ø10, 3 de altura, sem furo), um por quadrante a 15 do centro em X e Y. Uma cor por peça, RGB puro: `Peca_1` **vermelho** (1,0,0), `Peca_2` **verde** (0,1,0), `Peca_3` **azul** (0,0,1) |
 | Coluna preta 45×45 | até 2000 de altura, a 260 do centro da placa |
 | Perfil da câmara (o que falta) | 45×45, cerca de 340 em consola desde a coluna |
 | C270 | por cima do centro da placa, cerca de 1020 acima das peças |
