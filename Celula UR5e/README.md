@@ -46,4 +46,5 @@ Medidas estimadas das fotos (mm, a confirmar):
 ## Referências
 
 - Robô: [referencias/ur5e/CREDITOS.md](referencias/ur5e/CREDITOS.md)
+- Iluminação da cena `Celula_UR5e` (mundo `HDRI_fabrica`): HDRI "Industrial Workshop Foundry" 1k, do [Poly Haven](https://polyhaven.com/a/industrial_workshop_foundry), licença CC0, embutido no .blend. O mundo antigo (`World`) continua no ficheiro.
 - Fotos da célula: [../Suporte Camera Logitech C270/referencias](../Suporte%20Camera%20Logitech%20C270/referencias)
