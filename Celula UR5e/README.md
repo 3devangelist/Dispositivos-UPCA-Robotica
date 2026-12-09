@@ -11,6 +11,27 @@ Esquema da célula robótica (UR5e, tapete, placa das peças, coluna da câmara)
 - **Controlo** `CTRL_ur5e`: cruz só de arestas na base, com seta para a frente (+X) e o nome do robô no chão. É o pai de tudo: mover ou rodar a cruz leva o robô inteiro (rig, malhas e nome). Não aparece no render.
 - Coleções `ur3e`, `ur10e`, `ur16e`: os outros modelos da série e, também com rig, usados para comparar. Estão excluídas da vista (desligar a exclusão no Outliner para as ver).
 
+## Cenas
+
+- **`Modelos_UR`**: os robôs originais (UR3e, UR5e, UR10e, UR16e) com rig e controlo, na origem.
+- **`Celula_UR5e`**: esquema da célula a partir das fotos, em blocos simples (coleção `Celula`). O robô é uma **instância** da coleção `ur5e` (`UR5e_instancia`): mexer no rig na cena `Modelos_UR` muda também a célula.
+
+Medidas estimadas das fotos (mm, a confirmar):
+
+| Elemento | Medida |
+|---|---|
+| Tampo da mesa do robô | 900 × 900, altura 850 (perfis 45 prateados) |
+| Tapete | 1200 × 260, cinta a 950, atrás do robô; motorredutor vermelho na ponta direita |
+| Placa preta das peças | 450 × 320, a 870, centro a 700 do robô |
+| Peças | 3 × Ø64 × 24 |
+| Coluna preta 45×45 | até 2000 de altura, a 260 do centro da placa |
+| Perfil da câmara (o que falta) | 45×45, cerca de 340 em consola desde a coluna |
+| C270 | por cima do centro da placa, cerca de 1020 acima das peças |
+
+**Câmara virtual `Cam_C270`**: campo de visão como a C270 (cerca de 55° na diagonal, 48,8° na horizontal), 1280×720. É a câmara ativa da cena `Celula_UR5e`; a vista dela:
+
+![Vista da C270](vista_c270.png)
+
 ## Medidas do UR5e (cinemática oficial)
 
 | | mm |
