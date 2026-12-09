@@ -11,6 +11,14 @@ Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumíni
 - [ ] Modelar o suporte (sketches totalmente definidos, com parâmetros)
 - [ ] Imprimir e testar
 
+## Requisitos (colega, 2026-12-09)
+
+1. O perfil da câmara prende-se à coluna vertical e tem de **subir e descer** ao longo dela. O colega desenhou-o preso à face lateral da coluna, mas aceita a montagem atual (perfil encostado à coluna com esquadro 45 por baixo).
+2. A câmara prende-se a esse perfil através do suporte impresso.
+3. O suporte tem de deixar **ajustar a orientação da câmara**, para o caso de a câmara não ficar perpendicular à base:
+   - **pitch** e **roll** são os mais importantes;
+   - **yaw** é útil.
+
 ## Montagem
 
 Perfil horizontal em consola, preso ao topo da coluna vertical (perfil preto) com esquadro.
