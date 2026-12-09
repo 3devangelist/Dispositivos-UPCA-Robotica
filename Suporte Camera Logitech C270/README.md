@@ -7,8 +7,10 @@ Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumíni
 - [x] Escolher o tipo de perfil: **45×45 ranhura 10** ([porquê](referencias/ESCOLHA-DO-PERFIL.md))
 - [x] CAD do perfil: STEP Motedis 45x45L tipo B ranhura 10 (não há DXF/DWG livre; o STEP serve de referência)
 - [x] Modelo do robô da célula: UR5e ([Celula UR5e](../Celula%20UR5e/))
-- [ ] Importar o modelo CAD da C270
-- [ ] Modelar o suporte (sketches totalmente definidos, com parâmetros)
+- [x] Importar o modelo CAD da C270 (corpo do STEP do GrabCAD, endireitado)
+- [x] Modelar o suporte (Geometry Nodes paramétrico, ancorado na geometria do STEP)
+- [x] Verificar folgas e ângulos de rotação (ver abaixo)
+- [ ] Exportar STL das duas peças impressas
 - [ ] Imprimir e testar
 
 ## Requisitos (colega, 2026-12-09)
@@ -36,6 +38,47 @@ A C270 fica na ponta, virada para baixo, sobre o tabuleiro das peças da célula
 
 ![Medição da ranhura](referencias/perfil-ranhura-medicao.jpg)
 
+## Suporte (estado atual)
+
+![Suporte montado](imagens/suporte_montado.png)
+
+Tudo está no [`celula_ur.blend`](../Celula%20UR5e/celula_ur.blend), cena `Celula_UR5e`. Cada peça é um objeto com um modificador de Geometry Nodes. As medidas de encaixe são lidas da geometria de referência (patilha do STEP da C270, perfil, parafuso martelo), por isso as peças acompanham-se umas às outras.
+
+### Peças impressas
+
+| Objeto | Cor | Função | Parâmetros (valor atual) |
+|---|---|---|---|
+| `C270_charneira` | laranja | Chapa de 3 mm que abraça a patilha da câmara com dois cilindros coaxiais e sobe até uma orelha redonda com o furo M4 | `Chapa_E` 3, `Cil_D` 6, `Cil_C` 9 (a partir das faces da patilha), `Folga` 0,2 (axial, total), `Filete_R` 1,5, `Folga_Paraf` 0,2, `Furo_Rosca` 3, `Orelha_Paraf_D` 4, `Chanfro` 0,5, `Rasgo_L` 1,5, `Rasgo_A` 9, `Ponte_E` 0,45, `Ponte_Dist` 0,5 |
+| `Suporte_L` | verde | L de 8 mm: aba vertical aparafusada à orelha (M4, porca embutida), aba horizontal debaixo do perfil (M8, parafuso martelo) | `L_E` 8, `Abaixo_Furo` 6,5, `Filete_L` 4, `Folga_Paraf` 0,2, `M_Orelha` 4, `M_Martelo` 8, `Porca_S` 7, `Porca_M` 3,2, `Folga_Porca` 0,05 |
+
+Pormenores da peça laranja:
+
+- **Furos do eixo M3:** do lado da cabeça, Ø3,4 (folga de 0,2 por lado); do outro lado, Ø3 para o parafuso roscar no plástico.
+- **Rasgo de aperto** de 1,5 mm, passante, do eixo até 9 mm acima: ao apertar o M3, a chapa fecha e prende a patilha da câmara.
+- **Ponte de suporte** de 0,45 mm, 0,5 mm acima do fundo do rasgo, só para a impressão; corta-se depois de imprimir.
+- **Orelha:** altura igual à largura, topo em semicírculo tangente, furo M4 com folga (Ø4,4) no centro do arco.
+
+Na câmara (`C270_corpo_CAD`, modificador `C270_traseira`): dois furos Ø7 (`Furo_D`) com 15 de profundidade (`Furo_C`), um de cada lado da patilha, coaxiais com ela.
+
+### Ferragens
+
+| Objeto | Norma | Medida |
+|---|---|---|
+| `C270_parafuso_M3` | DIN 912 (cabeça cilíndrica, sextavado interior) | M3x25 (`Paraf_L` 25) |
+| `L_parafuso_M4` | DIN 912 | M4x12 (`Comp` 12) |
+| `L_anilha_M4` | DIN 125 | M4 (Ø9 × Ø4,3 × 0,8), debaixo da cabeça do M4 |
+| `L_porca_M4` | ISO 4032 | M4 (s 7 × 3,2), embutida no L com folga de 0,05 por lado |
+| `Perfil_camera_parafuso_martelo` | cabeça de martelo, ranhura 10 | M8x30 (`Comp` 30, `Chanfro_Ponta` 0,5), a cerca de 40 mm do centro da chapa |
+| `L_porca_M8` | ISO 4032 | M8 (s 13 × 6,8), debaixo do L |
+
+As porcas têm o chanfro de 30° nas duas faces.
+
+### Verificação
+
+- Sem interferências entre peças (BVH com as peças afastadas 0,01 mm, para separar contacto de sobreposição).
+- Furos, filetes, chanfros e o rasgo confirmados com raios.
+- A peça laranja continua a ser uma só peça (o rasgo não a parte).
+
 ## Ângulos de rotação
 
 Medidos no Blender: as peças rodam grau a grau até haver contacto com o perfil, com o suporte ou com outra peça do próprio suporte.
@@ -49,6 +92,8 @@ Medidos no Blender: as peças rodam grau a grau até haver contacto com o perfil
 ![Rotação no eixo M3](imagens/rotacao_m3.gif)
 ![Rotação no eixo M4](imagens/rotacao_m4.gif)
 ![Rotação no eixo M8](imagens/rotacao_m8.gif)
+
+Versões em MP4 com fundo branco (para WhatsApp e apresentações): [M3](imagens/rotacao_m3.mp4), [M4](imagens/rotacao_m4.mp4), [M8](imagens/rotacao_m8.mp4).
 
 ## Referências
 
