@@ -29,6 +29,19 @@ Uma webcam Logitech C270 tem de ficar por cima do tabuleiro das peças de uma c�
 | 12 | Render em EEVEE com iluminação global e HDRI de fábrica (CC0), GIF e MP4 | Comunicar o resultado também faz parte do projeto. |
 | 13 | Exportar as duas peças em STL e verificar os ficheiros fora do Blender | O primeiro STL tinha 56 arestas abertas: vértices quase duplicados, soldados em coordenadas grandes (x≈700 mm) onde a precisão cai. Soldar nas coordenadas locais resolveu. Verificar o ficheiro final, não só o modelo. |
 
+| 14 | Redesenhar as duas peças em **Python (CadQuery)** e gerar **STEP** | O Blender trabalha em malhas; para editar num CAD é preciso um sólido. O mesmo script, com os mesmos parâmetros, dá STEP com o volume a bater com o Blender (diferença inferior a 0,02%). O filete automático do OCC falhou numa aresta: fez-se como no Blender, uma caixa menos um cilindro tangente. |
+| 15 | Vista 3D no GitHub | Um bloco ```` ```stl ```` num ficheiro `.md` roda dentro da página. A câmara tinha 70 mil triângulos e foi simplificada para a vista ficar leve. |
+
+## Queres editar as peças?
+
+Tens três caminhos, do mais simples ao mais poderoso:
+
+1. **STEP** ([`cad/`](Suporte%20Camera%20Logitech%20C270/cad/)): abre no Fusion, FreeCAD, SolidWorks ou Onshape e edita como qualquer peça importada.
+2. **Python** ([`cad/pecas_cadquery.py`](Suporte%20Camera%20Logitech%20C270/cad/pecas_cadquery.py)): os parâmetros estão no topo (`Chapa_E`, `Folga`, `Rasgo_L`, `L_E`, …). Muda, corre `python pecas_cadquery.py` e tens STEP e STL novos. Primeiro instala o CadQuery: `pip install cadquery`.
+3. **Blender** ([`celula_ur.blend`](Celula%20UR5e/celula_ur.blend)): os mesmos parâmetros nos modificadores de Geometry Nodes, com a câmara e a célula à volta para ver folgas e ângulos.
+
+Ver em 3D sem instalar nada: [VISTA_3D.md](Suporte%20Camera%20Logitech%20C270/VISTA_3D.md).
+
 ## As regras que fizeram isto funcionar
 
 1. **Paramétrico de verdade.** Cada peça é um modificador de *Geometry Nodes* com parâmetros com nome (`Chapa_E`, `Folga`, `Rasgo_L`, …). Mudar um número refaz a peça.
@@ -49,6 +62,7 @@ Uma webcam Logitech C270 tem de ficar por cima do tabuleiro das peças de uma c�
 
 - **Blender 5.2** com o add-on MCP (Geometry Nodes, EEVEE).
 - **Claude Code** (Claude Opus 5.5) a falar com o Blender por MCP.
+- **CadQuery** (Python) para os STEP editáveis.
 - **Git/GitHub** para o histórico (cada passo acima é um commit: `git log`).
 - STEP: Motedis (perfil), GrabCAD (C270), Universal Robots (UR5e). HDRI: Poly Haven (CC0).
 

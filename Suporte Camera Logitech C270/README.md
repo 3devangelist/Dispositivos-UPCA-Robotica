@@ -84,6 +84,19 @@ As porcas têm o chanfro de 30° nas duas faces.
 - Malhas estanques, uma peça cada, sem triângulos de área nula. Foram verificadas também fora do Blender, lendo os próprios ficheiros.
 - No GitHub, abrir um STL mostra-o num visualizador 3D que se pode rodar.
 
+### Vista 3D e CAD editável
+
+- **[Vista 3D da câmara com o suporte](VISTA_3D.md)**: modelo que roda dentro da página do GitHub, centrado no conjunto.
+- **STEP** para editar em qualquer CAD (Fusion, FreeCAD, SolidWorks, Onshape…): [`cad/C270_charneira_laranja.step`](cad/C270_charneira_laranja.step) e [`cad/Suporte_L_verde.step`](cad/Suporte_L_verde.step).
+- **Script Python** que gera os STEP com os mesmos parâmetros do Blender: [`cad/pecas_cadquery.py`](cad/pecas_cadquery.py) (CadQuery). Muda um valor no topo do ficheiro e volta a correr:
+
+  ```powershell
+  pip install cadquery
+  python pecas_cadquery.py
+  ```
+
+  Volumes do STEP contra o Blender: laranja 1745,1 / 1744,8 mm³, L 11 822,5 / 11 822,6 mm³.
+
 ### Verificação
 
 - Sem interferências entre peças (BVH com as peças afastadas 0,01 mm, para separar contacto de sobreposição).
