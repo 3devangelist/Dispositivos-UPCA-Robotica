@@ -25,7 +25,8 @@ Medidas estimadas das fotos (mm, a confirmar):
 | Placa preta das peças | 450 × 320, a 870, centro a 700 do robô |
 | Peças | 3 × Ø64 × 24, cada uma com 4 rebites de cabeça redonda (Ø10, 3 de altura, sem furo), um por quadrante a 15 do centro em X e Y. Uma cor por peça, RGB puro: `Peca_1` **vermelho** (1,0,0), `Peca_2` **verde** (0,1,0), `Peca_3` **azul** (0,0,1) |
 | Coluna preta 45×45 | até 2000 de altura, a 260 do centro da placa |
-| Perfil da câmara (o que falta) | 45×45, cerca de 340 em consola desde a coluna |
+| Perfis (todos) | Secção real do 45×45L B ranhura 10 da Motedis, tirada do STEP do fabricante (área 573 mm², com núcleo e furo central), esticada ao comprimento de cada perfil. A malha-molde é `Perfil45L_molde` |
+| Perfil da câmara (o que falta) | 45×45, 295 em consola, encostado à face da coluna (sem a atravessar). Fixo com **1 esquadro 45 ranhura 10 por baixo** (Motedis S10BBR45, abas de 9,5) e, em cada aba, 1 parafuso DIN 912 M8x20 de sextavado interior, 1 anilha DIN 9021 M8 e 1 porca martelo M8. Tudo está preso ao comando `Carro_camera`, que só sobe e desce na coluna (Z entre 1150 e 1977,5) |
 | C270 | por cima do centro da placa, cerca de 1020 acima das peças |
 
 **Câmara virtual `Cam_C270`**: campo de visão como a C270 (cerca de 55° na diagonal, 48,8° na horizontal), 1280×720. É a câmara ativa da cena `Celula_UR5e`; a vista dela:
