@@ -2,6 +2,8 @@
 
 Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumínio 45×45 de ranhura 10.
 
+**Ver em 3D:** descarrega o [`vista_3d_c270.html`](vista_3d_c270.html) e abre-o no browser.
+
 **Para os alunos:** [a jornada](#a-jornada-suporte-da-c270-vibe-modeled-no-blender-): como este suporte foi *vibe modeled* no Blender, em conversa com o Claude por MCP.
 
 ## Estado
@@ -88,6 +90,7 @@ As porcas têm o chanfro de 30° nas duas faces.
 
 ### Vista 3D e CAD editável
 
+- **[`vista_3d_c270.html`](vista_3d_c270.html): um só ficheiro com o visualizador e o modelo lá dentro.** No GitHub carrega em *Download raw file* e abre-o com duplo clique no browser (precisa de internet para o three.js). Dá para enviar por email ou pôr no Moodle.
 - **Visualizador GLB** ([`vista3d/`](vista3d/)): `montagem.glb` com as cores das peças e oclusão ambiente cosida no Blender (Cycles), centrado na câmara + suporte. Abre o `vista3d/index.html` no browser (funciona com duplo clique, sem servidor), ou importa o `.glb` em qualquer programa 3D. O GitHub não mostra GLB dentro do MD.
 - **[Vista 3D em STL](VISTA_3D.md)**: modelo sem cores que roda dentro da página do GitHub.
 - **STEP** para editar em qualquer CAD (Fusion, FreeCAD, SolidWorks, Onshape…): [`cad/C270_charneira_laranja.step`](cad/C270_charneira_laranja.step) e [`cad/Suporte_L_verde.step`](cad/Suporte_L_verde.step).
