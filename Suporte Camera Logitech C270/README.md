@@ -10,7 +10,7 @@ Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumíni
 - [x] Importar o modelo CAD da C270 (corpo do STEP do GrabCAD, endireitado)
 - [x] Modelar o suporte (Geometry Nodes paramétrico, ancorado na geometria do STEP)
 - [x] Verificar folgas e ângulos de rotação (ver abaixo)
-- [ ] Exportar STL das duas peças impressas
+- [x] Exportar STL das duas peças impressas (ver [STL para imprimir](#stl-para-imprimir))
 - [ ] Imprimir e testar
 
 ## Requisitos (colega, 2026-12-09)
@@ -72,6 +72,17 @@ Na câmara (`C270_corpo_CAD`, modificador `C270_traseira`): dois furos Ø7 (`Fur
 | `L_porca_M8` | ISO 4032 | M8 (s 13 × 6,8), debaixo do L |
 
 As porcas têm o chanfro de 30° nas duas faces.
+
+### STL para imprimir
+
+| Ficheiro | Caixa (mm) | Volume | Triângulos |
+|---|---|---|---|
+| [`stl/C270_charneira_laranja.stl`](stl/C270_charneira_laranja.stl) | 6 × 25 × 28 | 1745 mm³ | 2760 |
+| [`stl/Suporte_L_verde.stl`](stl/Suporte_L_verde.stl) | 51 × 25 × 19,5 | 11 823 mm³ | 1370 |
+
+- Em milímetros, na orientação da montagem, com o canto da caixa na origem: a orientação na mesa escolhe-se no slicer.
+- Malhas estanques, uma peça cada, sem triângulos de área nula. Foram verificadas também fora do Blender, lendo os próprios ficheiros.
+- No GitHub, abrir um STL mostra-o num visualizador 3D que se pode rodar.
 
 ### Verificação
 

@@ -2,6 +2,8 @@
 
 Dispositivos e suportes para impressão 3D usados em robótica.
 
+**Para os alunos:** [a jornada](JORNADA.md): como este suporte foi *vibe modeled* no Blender, em conversa com o Claude por MCP.
+
 ## Projetos
 
 - [Celula UR5e](Celula%20UR5e/) — esquema da célula em Blender, com o UR5e (malhas oficiais, materiais e rig).
