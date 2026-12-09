@@ -31,6 +31,7 @@ Uma webcam Logitech C270 tem de ficar por cima do tabuleiro das peças de uma c�
 
 | 14 | Redesenhar as duas peças em **Python (CadQuery)** e gerar **STEP** | O Blender trabalha em malhas; para editar num CAD é preciso um sólido. O mesmo script, com os mesmos parâmetros, dá STEP com o volume a bater com o Blender (diferença inferior a 0,02%). O filete automático do OCC falhou numa aresta: fez-se como no Blender, uma caixa menos um cilindro tangente. |
 | 15 | Vista 3D no GitHub | Um bloco ```` ```stl ```` num ficheiro `.md` roda dentro da página. A câmara tinha 70 mil triângulos e foi simplificada para a vista ficar leve. |
+| 16 | GLB com cores e **oclusão ambiente** | O GitHub não mostra GLB no MD, por isso foi para um visualizador próprio (three.js) em `vista3d/`. A oclusão foi calculada no Blender e guardada nas cores dos vértices: qualquer programa a mostra, sem efeitos especiais. |
 
 ## Queres editar as peças?
 
@@ -40,7 +41,7 @@ Tens três caminhos, do mais simples ao mais poderoso:
 2. **Python** ([`cad/pecas_cadquery.py`](Suporte%20Camera%20Logitech%20C270/cad/pecas_cadquery.py)): os parâmetros estão no topo (`Chapa_E`, `Folga`, `Rasgo_L`, `L_E`, …). Muda, corre `python pecas_cadquery.py` e tens STEP e STL novos. Primeiro instala o CadQuery: `pip install cadquery`.
 3. **Blender** ([`celula_ur.blend`](Celula%20UR5e/celula_ur.blend)): os mesmos parâmetros nos modificadores de Geometry Nodes, com a câmara e a célula à volta para ver folgas e ângulos.
 
-Ver em 3D sem instalar nada: [VISTA_3D.md](Suporte%20Camera%20Logitech%20C270/VISTA_3D.md).
+Ver em 3D sem instalar nada: [VISTA_3D.md](Suporte%20Camera%20Logitech%20C270/VISTA_3D.md) (no GitHub) ou [vista3d/index.html](Suporte%20Camera%20Logitech%20C270/vista3d/) (descarrega a pasta e abre no browser, com cores e oclusão ambiente).
 
 ## As regras que fizeram isto funcionar
 

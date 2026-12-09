@@ -86,7 +86,8 @@ As porcas têm o chanfro de 30° nas duas faces.
 
 ### Vista 3D e CAD editável
 
-- **[Vista 3D da câmara com o suporte](VISTA_3D.md)**: modelo que roda dentro da página do GitHub, centrado no conjunto.
+- **Visualizador GLB** ([`vista3d/`](vista3d/)): `montagem.glb` com as cores das peças e oclusão ambiente cosida no Blender (Cycles), centrado na câmara + suporte. Abre o `vista3d/index.html` no browser (funciona com duplo clique, sem servidor), ou importa o `.glb` em qualquer programa 3D. O GitHub não mostra GLB dentro do MD.
+- **[Vista 3D em STL](VISTA_3D.md)**: modelo sem cores que roda dentro da página do GitHub.
 - **STEP** para editar em qualquer CAD (Fusion, FreeCAD, SolidWorks, Onshape…): [`cad/C270_charneira_laranja.step`](cad/C270_charneira_laranja.step) e [`cad/Suporte_L_verde.step`](cad/Suporte_L_verde.step).
 - **Script Python** que gera os STEP com os mesmos parâmetros do Blender: [`cad/pecas_cadquery.py`](cad/pecas_cadquery.py) (CadQuery). Muda um valor no topo do ficheiro e volta a correr:
 

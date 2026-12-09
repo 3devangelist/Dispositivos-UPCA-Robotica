@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C270 com suporte em 3D</title>
+<meta name="claude:search" content="Visualizador 3D da webcam Logitech C270 montada no suporte impresso em 3D: peça laranja de charneira, L verde, parafusos e porcas. Roda-se com o rato ou o dedo, aproxima-se com a roda, e a oclusão ambiente cosida pode ser ligada ou desligada. Fundo escuro de oficina, legenda das peças e limites de rotação de cada eixo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico e calmo, como uma ficha de oficina
+   IDEA: a peça pousada numa bancada iluminada, para pegar e rodar
+   PICTURE: o próprio modelo 3D, a ocupar quase todo o ecrã
+   COLOUR and TYPE: grafite de oficina, laranja e verde das peças impressas; Manrope
+   LAYOUT: modelo a toda a área, ficha lateral (por baixo em ecrãs estreitos) */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#15181c);--panel:light-dark(#ffffff,#1e2228);--ink:light-dark(#14181c,#e9ecef);--soft:light-dark(#5b6570,#9aa4ae);--line:light-dark(#d9dee3,#2c323a);--accent:#f27a0d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100vh}
+.stage{position:relative;min-height:340px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-weight:500}
+.side{background:var(--panel);border-left:1px solid var(--line);padding:28px 24px;overflow:auto}
+h1{font-size:32px;line-height:1.05;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 16px;color:var(--soft)}
+h2{font-size:17px;margin:24px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:center;padding:5px 0}
+.sw{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button,label.tg{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,label.tg:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.note{font-size:13px;margin-top:20px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}.side{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage"><div class="load" id="load">A carregar o modelo…</div></div>
+  <aside class="side">
+    <h1>C270 com o suporte impresso</h1>
+    <p>Arrasta para rodar, roda do rato ou dois dedos para aproximar, botão direito para deslocar.</p>
+    <div class="ctl">
+      <label class="tg"><input type="checkbox" id="ao" checked> Oclusão ambiente</label>
+      <button id="reset" type="button">Repor vista</button>
+    </div>
+    <h2>Peças</h2>
+    <ul>
+      <li><span class="sw" style="background:#f27311"></span>Charneira (impressa, PLA laranja)</li>
+      <li><span class="sw" style="background:#1a9926"></span>Suporte em L (impresso, PLA verde)</li>
+      <li><span class="sw" style="background:#8c8f94"></span>M3x25, M4x12, porcas M4/M8, anilha, parafuso martelo M8</li>
+      <li><span class="sw" style="background:#0d0d0d"></span>Logitech C270</li>
+    </ul>
+    <h2>Limites de rotação</h2>
+    <table>
+      <tr><th>Eixo</th><th>O que bate</th><th style="text-align:right">Limite</th></tr>
+      <tr><td>M3 (charneira)</td><td>cabeça do M4 / L verde</td><td class="n">+71° / −47°</td></tr>
+      <tr><td>M4 (orelha)</td><td>laranja contra o L</td><td class="n">±21°</td></tr>
+      <tr><td>M8 (martelo)</td><td>nada</td><td class="n">360°</td></tr>
+    </table>
+    <p class="note">A oclusão ambiente foi calculada no Blender (Cycles) e guardada nas cores dos vértices do GLB. A câmara está simplificada para 25% dos triângulos.</p>
+  </aside>
+</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+  const stage=document.getElementById('stage'), load=document.getElementById('load');
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping=THREE.AgXToneMapping; renderer.toneMappingExposure=0.8;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.55;
+  const cam=new THREE.PerspectiveCamera(35,1,0.001,10);
+  const ctl=new OrbitControls(cam,renderer.domElement); ctl.enableDamping=true;
+  const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(0.15,0.3,0.2); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-.08,right:.08,top:.08,bottom:-.08,near:.01,far:1}); sun.shadow.bias=-0.0004;
+  scene.add(sun, new THREE.HemisphereLight(0xffffff,0x444444,0.4));
+  const mats=[]; let home=null;
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  const ro=new ResizeObserver(fit); ro.observe(stage); fit();
+  const reset=()=>{if(!home)return;cam.position.copy(home.pos);ctl.target.copy(home.tgt);ctl.update();};
+  const pronto=g=>{
+    const m=g.scene;
+    m.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.material.side=THREE.DoubleSide;mats.push(o.material);}});
+    scene.add(m);
+    const box=new THREE.Box3().setFromObject(m), c=box.getCenter(new THREE.Vector3()), s=box.getSize(new THREE.Vector3()).length();
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.25}));
+    floor.rotation.x=-Math.PI/2; floor.position.y=box.min.y-0.0005; floor.receiveShadow=true; scene.add(floor);
+    home={tgt:c.clone(),pos:c.clone().add(new THREE.Vector3(0.9,0.55,1.1).normalize().multiplyScalar(s*1.6))};
+    reset(); load.remove();
+  };
+  const falhou=()=>{load.textContent='Não foi possível carregar o modelo.';};
+  const loader=new GLTFLoader();
+  // montagem.js (GLB em base64) serve a página publicada; montagem.glb serve quem abre a pasta localmente
+  const s=document.createElement('script'); s.src='montagem.js';
+  s.onload=()=>{try{const b=atob(window.MONTAGEM_GLB),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);loader.parse(u.buffer,'',pronto,falhou);}catch(e){falhou();}};
+  s.onerror=()=>loader.load('montagem.glb',pronto,e=>{if(e.loaded)load.textContent='A carregar o modelo… '+Math.round(e.loaded/1024)+' kB';},falhou);
+  document.body.appendChild(s);
+  document.getElementById('ao').addEventListener('change',ev=>{for(const mt of mats){mt.vertexColors=ev.target.checked;mt.needsUpdate=true;}});
+  document.getElementById('reset').addEventListener('click',reset);
+  renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam);});
+}
+</script>
+</body>
+</html>
