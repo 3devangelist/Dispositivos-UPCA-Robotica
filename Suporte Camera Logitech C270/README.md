@@ -1,11 +1,12 @@
 # Suporte Camera Logitech C270
 
-Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumínio 40×40.
+Suporte impresso em 3D para montar a webcam Logitech C270 num perfil de alumínio 45×45 de ranhura 10.
 
 ## Estado
 
-- [ ] Escolher o tipo de perfil (ranhura 8 tipo I, tipo B ou V-slot)
-- [ ] Importar o DXF do perfil 40×40
+- [x] Escolher o tipo de perfil: **45×45 ranhura 10** ([porquê](referencias/ESCOLHA-DO-PERFIL.md))
+- [x] CAD do perfil: STEP Motedis 45x45L tipo B ranhura 10 (não há DXF/DWG livre; o STEP serve de referência)
+- [x] Modelo do robô da célula: UR5e ([Celula UR5e](../Celula%20UR5e/))
 - [ ] Importar o modelo CAD da C270
 - [ ] Modelar o suporte (sketches totalmente definidos, com parâmetros)
 - [ ] Imprimir e testar
@@ -19,10 +20,11 @@ A C270 fica na ponta, virada para baixo, sobre o tabuleiro das peças da célula
 
 ## Perfil medido
 
-- Ranhura com cerca de **10 mm** de abertura (perfil de ranhura 10, preto anodizado).
-- Largura total: **40 mm** (proporção ranhura/face medida 0,25 = 10/40).
-- Modelo de referência: [perfil 40×40 tipo B, ranhura 10 (Motedis, STEP)](referencias/perfil-40x40-ranhura10/CREDITOS.md).
-- Fixação com parafuso de cabeça de martelo (cerca de 22 mm de cabeça) e esquadro fundido.
+- Ranhura de **10 mm** de abertura (perfil de ranhura 10, preto anodizado).
+- Face de **45 mm**: 17,5 mm de cada lado do rasgo; aresta → fim do rasgo 27,5 mm (leitura na foto cerca de 28).
+- Modelo de referência: [perfil 45×45L tipo B, ranhura 10 (Motedis, STEP)](referencias/perfil-45x45-ranhura10/CREDITOS.md).
+- Fixação com parafuso de cabeça de martelo M8 (cabeça de cerca de 18,4 mm) e esquadro fundido.
+- Análise completa com fotos e tabelas: [ESCOLHA-DO-PERFIL.md](referencias/ESCOLHA-DO-PERFIL.md). A primeira hipótese (40×40) ficou em `referencias/descartado-perfil-40x40-ranhura10/`.
 
 ![Medição da ranhura](referencias/perfil-ranhura-medicao.jpg)
 
