@@ -36,6 +36,20 @@ A C270 fica na ponta, virada para baixo, sobre o tabuleiro das peças da célula
 
 ![Medição da ranhura](referencias/perfil-ranhura-medicao.jpg)
 
+## Ângulos de rotação
+
+Medidos no Blender: as peças rodam grau a grau até haver contacto com o perfil, com o suporte ou com outra peça do próprio suporte.
+
+| Eixo | O que roda | Limite | O que bate |
+|---|---|---|---|
+| M3 (charneira da câmara) | câmara | **+71° / −47°** | +: cabeça do parafuso M4; −: suporte L verde |
+| M4 (orelha laranja) | câmara + peça laranja | **±21°** | peça laranja contra o L verde |
+| M8 (parafuso martelo, vertical) | tudo abaixo do perfil | **360°** | não bate |
+
+![Rotação no eixo M3](imagens/rotacao_m3.gif)
+![Rotação no eixo M4](imagens/rotacao_m4.gif)
+![Rotação no eixo M8](imagens/rotacao_m8.gif)
+
 ## Referências
 
 - Logitech C270 (GrabCAD): https://grabcad.com/library/logitech-c270-webcam-1
