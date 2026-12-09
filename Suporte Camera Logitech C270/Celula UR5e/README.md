@@ -4,7 +4,7 @@ Esquema da célula robótica (UR5e, tapete, placa das peças, coluna da câmara)
 
 ## Ficheiro `celula_ur.blend` (Blender 5.2, unidades mm)
 
-- Coleção `Robos_UR/ur5e`: UR5e com malhas oficiais e materiais (visíveis em Solid e Rendered).
+- Coleção `Robos_UR/ur5e`: UR5e com malhas oficiais e materiais (visíveis em Solid e Rendered). Fonte: [Universal Robots, ficheiros STEP da série e](https://www.universal-robots.com/download/mechanical-e-series/ur5eur7e/robot-step-file-ur5eur7e-e-series/).
 - **Rig** `rig_ur5e`: 6 ossos, um por junta (`J1_base`, `J2_ombro`, `J3_cotovelo`, `J4_pulso1`, `J5_pulso2`, `J6_pulso3`).
   Cada osso roda só no eixo Y local, que é o eixo da junta; o ângulo em Y é o ângulo da junta do UR (0 = posição zero do UR).
   Pose atual: J2 = −90°, J3 = +90°, J4 = −90°, J5 = −90° (braço vertical, antebraço horizontal).

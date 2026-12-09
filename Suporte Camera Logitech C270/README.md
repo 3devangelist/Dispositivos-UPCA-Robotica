@@ -204,6 +204,10 @@ Ver em 3D sem instalar nada: [VISTA_3D.md](VISTA_3D.md) (no GitHub) ou [vista3d/
 ## Referências
 
 - Logitech C270 (GrabCAD): https://grabcad.com/library/logitech-c270-webcam-1
+- Perfil 45×45L tipo B, ranhura 10 (Motedis): https://www.motedis.es/en/Profile-45x45L-B-type-slot-10
+- Esquadro 45 tipo B, ranhura 10 (Motedis): https://www.motedis.com/en/Bracket-45-B-Type-slot-10
+- Perfil 40×40 tipo B, ranhura 10 (Motedis, descartado): https://www.motedis.es/en/Profile-40x40-B-type-slot-10
+- HDRI *Industrial Workshop Foundry* (Poly Haven, CC0): ver [Celula UR5e/referencias/hdri/CREDITOS.md](Celula%20UR5e/referencias/hdri/CREDITOS.md)
 - Robô Universal Robots, STEP oficial (precisa de conta):
   - UR3e: https://universal-robots.com/download/mechanical-e-series/ur3e/robot-step-file-ur3e-e-series
   - UR5e/UR7e: https://www.universal-robots.com/download/mechanical-e-series/ur5eur7e/robot-step-file-ur5eur7e-e-series/
