@@ -20,7 +20,8 @@ A C270 fica na ponta, virada para baixo, sobre o tabuleiro das peças da célula
 ## Perfil medido
 
 - Ranhura com cerca de **10 mm** de abertura (perfil de ranhura 10, preto anodizado).
-- Largura total por confirmar: 40 ou 45 mm.
+- Largura total: **40 mm** (proporção ranhura/face medida 0,25 = 10/40).
+- Modelo de referência: [perfil 40×40 tipo B, ranhura 10 (Motedis, STEP)](referencias/perfil-40x40-ranhura10/CREDITOS.md).
 - Fixação com parafuso de cabeça de martelo (cerca de 22 mm de cabeça) e esquadro fundido.
 
 ![Medição da ranhura](referencias/perfil-ranhura-medicao.jpg)
